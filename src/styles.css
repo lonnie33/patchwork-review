@@ -294,7 +294,7 @@ a {
   gap: 10px;
   align-items: center;
   font-size: 12px;
-  color: #728078;
+  color: #526557;
 }
 .breadcrumbs span {
   color: #33473b;
@@ -352,7 +352,7 @@ a {
   font-size: 9px;
   font-weight: 650;
   letter-spacing: 1.4px;
-  color: #637a6b;
+  color: #526557;
   margin-bottom: 8px;
 }
 .status-dot {
@@ -427,7 +427,7 @@ a {
   font-size: 10px;
   font-weight: 400;
   letter-spacing: 0;
-  color: #6b7b70;
+  color: #526557;
   margin-left: 5px;
 }
 .danger {
@@ -456,7 +456,7 @@ a {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #6c7d72;
+  color: #526557;
   font-size: 11px;
   padding: 0 1px 10px;
 }
@@ -531,7 +531,7 @@ a {
   font-size: 9px;
   min-height: 23px;
   padding: 3px 8px;
-  color: #657b6b;
+  color: #526557;
 }
 .segmented button[aria-pressed="true"] {
   background: #fff;
@@ -574,7 +574,7 @@ a {
   font-size: 9px;
   font-weight: 400;
   margin-left: 7px;
-  color: #7a8a7f;
+  color: #526557;
 }
 .diff-table.split th:first-child {
   border-right: 1px solid #dae3dd;
@@ -606,7 +606,7 @@ a {
 .line-number {
   border: 0;
   background: none;
-  color: #738577;
+  color: #526557;
   width: 100%;
   height: 25px;
   font: inherit;
@@ -640,7 +640,7 @@ a {
   border-top: 1px solid var(--border);
   padding: 10px 14px;
   font-size: 9px;
-  color: #748377;
+  color: #526557;
 }
 .diff-footer > span:first-child {
   display: flex;
@@ -662,7 +662,7 @@ a {
 }
 .workspace-caption {
   font-size: 10px;
-  color: #6c8070;
+  color: #526557;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -695,7 +695,7 @@ a {
   border-radius: 4px;
   font-size: 10px;
   padding: 1px 6px;
-  color: #677c6c;
+  color: #526557;
 }
 .decision-controls {
   padding: 15px 17px;
@@ -761,7 +761,7 @@ select {
 .finding-form-heading > span {
   font-size: 8px;
   font-family: var(--mono);
-  color: #68806d;
+  color: #526557;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -786,7 +786,7 @@ select {
   padding: 9px;
 }
 #finding-text::placeholder {
-  color: #7d8e80;
+  color: #526557;
 }
 .add-finding {
   width: 100%;
@@ -813,7 +813,7 @@ select {
   gap: 5px;
   align-items: center;
   font-size: 8px;
-  color: #768779;
+  color: #526557;
 }
 .finding-meta > span:last-child {
   margin-left: auto;
@@ -825,7 +825,7 @@ select {
   text-transform: capitalize;
   font-weight: 550;
   background: #edf0ed;
-  color: #5e735f;
+  color: #526557;
 }
 .severity.major,
 .severity.blocker {
@@ -842,7 +842,7 @@ select {
 .finding-location {
   border: 0;
   background: none;
-  color: #637f6c;
+  color: #526557;
   font-size: 8px;
   font-family: var(--mono);
   padding: 10px 0 0;
@@ -872,12 +872,12 @@ select {
 }
 .notes-empty {
   font-size: 11px;
-  color: #728575;
+  color: #526557;
   padding: 20px 0;
 }
 .notice {
   font-size: 10px;
-  color: #63796a;
+  color: #526557;
   margin-top: 20px;
   min-height: 20px;
   overflow-wrap: anywhere;
@@ -891,12 +891,12 @@ select {
 }
 .subtle-label {
   font-size: 9px;
-  color: #67806d;
+  color: #526557;
 }
 .section-description {
   font-size: 11px;
   line-height: 1.8;
-  color: #667d6c;
+  color: #526557;
   padding: 10px 20px 18px;
 }
 .table-scroll {
@@ -914,7 +914,7 @@ select {
   border-bottom: 1px solid var(--border);
   padding: 10px 14px;
   font-weight: 550;
-  color: #63786a;
+  color: #526557;
   font-size: 9px;
 }
 .checks-table td {
@@ -928,7 +928,7 @@ select {
   min-width: 150px;
 }
 .checks-table details p {
-  color: #708374;
+  color: #526557;
   font-size: 10px;
   margin-top: 8px;
   line-height: 1.8;
@@ -949,7 +949,7 @@ select {
 }
 .check-status.missing,
 .check-status.skipped {
-  color: #798879;
+  color: #526557;
 }
 .delta {
   font-size: 8px;
@@ -957,7 +957,7 @@ select {
   padding: 3px 5px;
   border-radius: 4px;
   background: #f0f3f0;
-  color: #728273;
+  color: #526557;
 }
 .delta.regression {
   color: #a34b46;
@@ -986,7 +986,7 @@ select {
 }
 .empty-state {
   padding: 45px 25px;
-  color: #6e8272;
+  color: #526557;
   font-size: 12px;
   text-align: center;
 }

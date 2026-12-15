@@ -122,6 +122,14 @@ test("has no detected WCAG A/AA violations on the review and checks views", asyn
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();
-    expect(results.violations).toEqual([]);
+    expect(
+      results.violations.map((violation) => ({
+        id: violation.id,
+        nodes: violation.nodes.map((node) => ({
+          target: node.target,
+          problem: node.failureSummary,
+        })),
+      })),
+    ).toEqual([]);
   }
 });
