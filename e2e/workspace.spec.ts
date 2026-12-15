@@ -64,7 +64,7 @@ test("rejects invalid imports without replacing the current workspace", async ({
   });
   await expect(page.getByRole("status")).toContainText("version");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Keep retries inside the request deadline",
+    "Keep cancellation and timeouts in sync",
   );
 });
 

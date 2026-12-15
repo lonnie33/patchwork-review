@@ -220,7 +220,12 @@ export default function App() {
             <span>Change review</span>
           </div>
           <div className="top-actions">
-            <button className="button" onClick={() => setReset(true)}>
+            <button
+              className="button"
+              aria-label="Load example"
+              title="Load example"
+              onClick={() => setReset(true)}
+            >
               <RotateCcw size={15} />
               <span>Load example</span>
             </button>

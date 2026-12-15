@@ -3,14 +3,13 @@ import type { Workspace } from "./model";
 export function sampleWorkspace(): Workspace {
   return {
     version: 1,
-    title: "Keep retries inside the request deadline",
-    summary:
-      "Add an overall timeout to the JSON client and preserve the caller's cancellation reason.",
+    title: "Keep cancellation and timeouts in sync",
+    summary: "Preserve caller cancellation, cover the response body, and clean up timers.",
     files: [
       {
         id: "client",
         path: "src/client.ts",
-        before: `export async function getJson(url, options = {}) {\n  const { timeoutMs = 5000 } = options;\n  const controller = new AbortController();\n  setTimeout(() => controller.abort(), timeoutMs);\n\n  const response = await fetch(url, {\n    signal: controller.signal\n  });\n  return response.json();\n}\n`,
+        before: `export async function getJson(url, options = {}) {\n  const { timeoutMs = 5000 } = options;\n  const controller = new AbortController();\n  setTimeout(() => controller.abort(), timeoutMs);\n\n  const response = await fetch(url, {\n    signal: controller.signal\n  });\n  if (!response.ok) {\n    throw new Error(\`HTTP \${response.status}\`);\n  }\n  return response.json();\n}\n`,
         after: `export async function getJson(url, options = {}) {\n  const { timeoutMs = 5000, signal } = options;\n  const controller = new AbortController();\n  const timer = setTimeout(() => {\n    controller.abort(new Error("Request timed out"));\n  }, timeoutMs);\n\n  const requestSignal = signal\n    ? AbortSignal.any([signal, controller.signal])\n    : controller.signal;\n\n  try {\n    const response = await fetch(url, {\n      signal: requestSignal\n    });\n    return await response.json();\n  } finally {\n    clearTimeout(timer);\n  }\n}\n`,
       },
       {
