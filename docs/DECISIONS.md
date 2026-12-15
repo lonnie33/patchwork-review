@@ -35,6 +35,16 @@ swap`. The app uses native dialogs for modal focus handling and explicit arrow
 navigation for tabs. Code panes scroll independently rather than expanding the
 whole page. Reduced-motion preferences are respected.
 
+## Pages artifact compatibility
+
+The initial deployment uploaded a Pages artifact with upload-pages-artifact v5,
+but deploy-pages v5.0.1 could not find it through its artifact client even though
+the REST API listed it. The deploy action currently depends on artifact client
+2.x. Pin the Pages uploader to v4.0.0, which uses upload-artifact v4.6.2, to keep
+the producer and consumer on the same supported artifact path. Revisit this pin
+when the deployment action updates its artifact client. The application build
+and browser tests are independent of this deployment compatibility choice.
+
 ## Known boundaries
 
 This is a line-based comparison; it does not understand syntax or detect renamed
