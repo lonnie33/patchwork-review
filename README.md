@@ -8,6 +8,11 @@ the evidence behind it.
 
 **[Open the live workspace](https://lonnie33.github.io/patchwork-review/)**
 
+![Patchwork review workspace](docs/images/workspace-desktop.jpg)
+
+[Narrow-screen preview](docs/images/workspace-mobile.jpg). These previews are
+captured by the browser tests using the bundled example review.
+
 ## What it does
 
 - Split and unified file diffs with independent old/new line numbers.
