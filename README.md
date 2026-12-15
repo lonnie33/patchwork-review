@@ -1,5 +1,7 @@
 # Patchwork Review
 
+[![CI](https://github.com/lonnie33/patchwork-review/actions/workflows/ci.yml/badge.svg)](https://github.com/lonnie33/patchwork-review/actions/workflows/ci.yml)
+
 A local workspace for reviewing code changes alongside their check results.
 Compare files, leave findings on specific lines, record a decision, and export
 the evidence behind it.
