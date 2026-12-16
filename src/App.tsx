@@ -34,6 +34,7 @@ import {
   type Workspace,
 } from "./model";
 import { sampleWorkspace } from "./sample";
+import { DEFAULT_FINDING_FILTERS, filterFindings, type FindingFilters } from "./findings";
 
 type Tab = "changes" | "checks" | "report";
 
@@ -82,9 +83,11 @@ export default function App() {
   const [imported, setImported] = useState<Workspace | null>(null);
   const [findingText, setFindingText] = useState("");
   const [severity, setSeverity] = useState<Finding["severity"]>("major");
+  const [findingFilters, setFindingFilters] = useState<FindingFilters>(DEFAULT_FINDING_FILTERS);
   const upload = useRef<HTMLInputElement>(null);
   const findingInput = useRef<HTMLTextAreaElement>(null);
   const file = workspace.files.find((item) => item.id === fileId) || workspace.files[0];
+  const visibleFindings = filterFindings(workspace, file.id, findingFilters);
   const blockers = approvalBlockers(workspace);
   const passed = workspace.checks.filter((check) => check.after === "pass").length;
   const regressions = workspace.checks.filter(
@@ -118,6 +121,7 @@ export default function App() {
     setAnchor({ fileId: next.files[0].id, side: "after", line: 1 });
     setTab("changes");
     setFindingText("");
+    setFindingFilters(DEFAULT_FINDING_FILTERS);
   }
 
   function chooseFile(id: string) {
@@ -517,60 +521,115 @@ export default function App() {
                   Add finding
                 </button>
               </form>
-              <div className="findings-list">
-                {!workspace.findings.length ? (
-                  <p className="notes-empty">
-                    No findings yet. Choose a line in the diff and leave a note.
-                  </p>
-                ) : (
-                  workspace.findings.map((finding) => {
-                    const source = workspace.files.find((item) => item.id === finding.fileId)!;
-                    return (
-                      <article
-                        className={`finding-card ${finding.resolved ? "resolved" : ""}`}
-                        key={finding.id}
+              <div className="finding-results">
+                <div className="finding-filters">
+                  <div className="finding-filter-row">
+                    <label>
+                      Finding scope
+                      <select
+                        value={findingFilters.scope}
+                        onChange={(event) =>
+                          setFindingFilters({
+                            ...findingFilters,
+                            scope: event.target.value as FindingFilters["scope"],
+                          })
+                        }
                       >
-                        <div className="finding-meta">
-                          <span className={`severity ${finding.severity}`}>{finding.severity}</span>
-                          {finding.outdated && <span className="outdated">Outdated</span>}
-                          <span>{finding.resolved ? "Resolved" : "Open"}</span>
-                        </div>
-                        <button
-                          className="finding-location"
-                          onClick={() => {
-                            setFileId(finding.fileId);
-                            setAnchor(finding);
-                            setTab("changes");
-                          }}
+                        <option value="all">All files</option>
+                        <option value="current">Current file</option>
+                      </select>
+                    </label>
+                    <label>
+                      Finding status
+                      <select
+                        value={findingFilters.status}
+                        onChange={(event) =>
+                          setFindingFilters({
+                            ...findingFilters,
+                            status: event.target.value as FindingFilters["status"],
+                          })
+                        }
+                      >
+                        <option value="all">All statuses</option>
+                        <option value="open">Open</option>
+                        <option value="resolved">Resolved</option>
+                      </select>
+                    </label>
+                  </div>
+                  <label>
+                    Search findings
+                    <input
+                      type="search"
+                      value={findingFilters.query}
+                      onChange={(event) =>
+                        setFindingFilters({ ...findingFilters, query: event.target.value })
+                      }
+                      placeholder="Message or file path"
+                    />
+                  </label>
+                  <p aria-live="polite">
+                    Showing {visibleFindings.length} of {workspace.findings.length} findings
+                  </p>
+                </div>
+                <div className="findings-list">
+                  {!workspace.findings.length ? (
+                    <p className="notes-empty">
+                      No findings yet. Choose a line in the diff and leave a note.
+                    </p>
+                  ) : !visibleFindings.length ? (
+                    <p className="notes-empty">No findings match these filters.</p>
+                  ) : (
+                    visibleFindings.map((finding) => {
+                      const source = workspace.files.find((item) => item.id === finding.fileId)!;
+                      return (
+                        <article
+                          className={`finding-card ${finding.resolved ? "resolved" : ""}`}
+                          key={finding.id}
                         >
-                          {source.path}:{finding.line} <ArrowUpRight size={12} />
-                        </button>
-                        <p>{finding.message}</p>
-                        <button
-                          className="resolve-button"
-                          aria-pressed={finding.resolved}
-                          onClick={() =>
-                            commit(
-                              {
-                                ...workspace,
-                                decision: "pending",
-                                findings: workspace.findings.map((item) =>
-                                  item.id === finding.id
-                                    ? { ...item, resolved: !item.resolved }
-                                    : item,
-                                ),
-                              },
-                              finding.resolved ? "Finding reopened." : "Finding resolved.",
-                            )
-                          }
-                        >
-                          <Check size={13} />
-                          {finding.resolved ? "Reopen" : "Resolve"}
-                        </button>
-                      </article>
-                    );
-                  })
-                )}
+                          <div className="finding-meta">
+                            <span className={`severity ${finding.severity}`}>
+                              {finding.severity}
+                            </span>
+                            {finding.outdated && <span className="outdated">Outdated</span>}
+                            <span>{finding.resolved ? "Resolved" : "Open"}</span>
+                          </div>
+                          <button
+                            className="finding-location"
+                            onClick={() => {
+                              setFileId(finding.fileId);
+                              setAnchor(finding);
+                              setTab("changes");
+                            }}
+                          >
+                            {source.path}:{finding.line} <ArrowUpRight size={12} />
+                          </button>
+                          <p>{finding.message}</p>
+                          <button
+                            className="resolve-button"
+                            aria-pressed={finding.resolved}
+                            onClick={() =>
+                              commit(
+                                {
+                                  ...workspace,
+                                  decision: "pending",
+                                  findings: workspace.findings.map((item) =>
+                                    item.id === finding.id
+                                      ? { ...item, resolved: !item.resolved }
+                                      : item,
+                                  ),
+                                },
+                                finding.resolved ? "Finding reopened." : "Finding resolved.",
+                              )
+                            }
+                          >
+                            <Check size={13} />
+                            {finding.resolved ? "Reopen" : "Resolve"}
+                          </button>
+                        </article>
+                      );
+                    })
+                  )}
+                </div>
               </div>
             </aside>
           </div>

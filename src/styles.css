@@ -799,6 +799,35 @@ select {
   max-height: 600px;
   overflow: auto;
 }
+
+.finding-filters {
+  display: grid;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid #e1e7e3;
+}
+.finding-results {
+  min-width: 0;
+}
+.finding-filter-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.finding-filters label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.finding-filters input {
+  min-width: 0;
+  width: 100%;
+}
+.finding-filters p {
+  margin: 0;
+  font-size: 12px;
+  color: #526557;
+}
 .finding-card {
   border: 1px solid #e2e8e2;
   border-radius: 6px;

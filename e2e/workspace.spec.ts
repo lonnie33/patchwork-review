@@ -106,6 +106,51 @@ test("downloads the check diagnostics with the Markdown report", async ({ page }
   }
 });
 
+test("filters findings without hiding approval blockers or discarding exported notes", async ({
+  page,
+}) => {
+  const workspace = sampleWorkspace();
+  workspace.findings.push({
+    ...workspace.findings[0],
+    id: "resolved-test",
+    fileId: workspace.files[1].id,
+    line: 1,
+    resolved: true,
+    message: "Timer cleanup verified",
+  });
+  await page.getByLabel("Import review JSON").setInputFiles({
+    name: "review.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(workspace)),
+  });
+  await page.getByRole("button", { name: "Replace workspace" }).click();
+  await expect(page.getByText("Showing 2 of 2 findings")).toBeVisible();
+  await page.getByLabel("Finding scope", { exact: true }).selectOption("current");
+  await expect(page.getByText("Showing 1 of 2 findings")).toBeVisible();
+  await expect(page.getByText("Timer cleanup verified", { exact: true })).toHaveCount(0);
+  await page
+    .getByRole("navigation", { name: "Review files" })
+    .getByRole("button", { name: /test\/client.test.ts/ })
+    .click();
+  await expect(page.getByText("Timer cleanup verified", { exact: true })).toBeVisible();
+  await expect(page.getByRole("option", { name: "Approve", exact: true })).toBeDisabled();
+  await page.getByLabel("Finding status", { exact: true }).selectOption("open");
+  await expect(page.getByText("No findings match these filters.")).toBeVisible();
+  await page.getByLabel("Finding scope", { exact: true }).selectOption("all");
+  await page.getByLabel("Finding status", { exact: true }).selectOption("all");
+  await page.getByLabel("Search findings", { exact: true }).fill(" TIMER CLEANUP ");
+  await expect(page.getByText("Showing 1 of 2 findings")).toBeVisible();
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export review", exact: true }).click();
+  const exported = JSON.parse(await readFile((await (await download).path())!, "utf8"));
+  expect(exported.findings).toHaveLength(2);
+  await page.getByRole("button", { name: "Load example", exact: true }).click();
+  await page.getByRole("button", { name: "Load example review", exact: true }).click();
+  await expect(page.getByLabel("Search findings", { exact: true })).toHaveValue("");
+  await expect(page.getByLabel("Finding scope", { exact: true })).toHaveValue("all");
+  await expect(page.getByText("Showing 1 of 1 findings")).toBeVisible();
+});
+
 test("supports keyboard tabs and closing dialogs with Escape", async ({ page }) => {
   await page.getByRole("tab", { name: "Changes" }).focus();
   await page.keyboard.press("ArrowRight");
