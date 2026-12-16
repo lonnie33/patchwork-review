@@ -17,8 +17,8 @@ export function SourceEditor({
   return (
     <Modal title="Edit sources" onClose={close}>
       <p className="muted">
-        Editing code clears the decision, marks attached findings as outdated, and resets check
-        results that need fresh evidence.
+        Editing code clears the decision and resets evidence and findings on the changed sides.
+        Evidence on unchanged sides stays current.
       </p>
       <div className="source-editors">
         <label>
