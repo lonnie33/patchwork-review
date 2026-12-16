@@ -25,6 +25,12 @@ Approval requires all supplied checks to pass and no unresolved major, blocker,
 or outdated finding. A review with no supplied checks can be approved manually;
 that does not imply any automated verification has occurred.
 
+Editing a source side clears only that side's check statuses and marks findings
+on that side of that file outdated. Evidence and findings on unchanged sides
+remain current. Every source edit resets the decision to `pending`.
+Shared diagnostic text is retained for reference; a `missing` status means that
+side needs fresh results even when earlier diagnostic text is still present.
+
 Unknown fields are rejected. Imports are validated before replacing the current
 workspace, and replacement requires confirmation. Export the current workspace
 first if you need to keep a separate copy.

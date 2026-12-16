@@ -88,6 +88,35 @@ describe("review decisions and source changes", () => {
       updateSources(workspace, "client", workspace.files[0].before, workspace.files[0].after),
     ).toBe(workspace);
   });
+  it("keeps proposed evidence and findings current when only the baseline changes", () => {
+    const workspace = sampleWorkspace();
+    workspace.findings.push({ ...workspace.findings[0], id: "base-note", side: "before" });
+    const next = updateSources(workspace, "client", "new baseline\n", workspace.files[0].after);
+    expect(next.checks.map((check) => check.after)).toEqual(
+      workspace.checks.map((check) => check.after),
+    );
+    expect(next.findings[0].outdated).toBe(false);
+    expect(next.checks.map((check) => check.detail)).toEqual(
+      workspace.checks.map((check) => check.detail),
+    );
+    expect(next.findings[1].outdated).toBe(true);
+    expect(next.decision).toBe("pending");
+  });
+  it("keeps baseline evidence and unrelated findings when only proposed code changes", () => {
+    const workspace = sampleWorkspace();
+    workspace.findings.push({ ...workspace.findings[0], id: "base-note", side: "before" });
+    workspace.findings.push({
+      ...workspace.findings[0],
+      id: "other-note",
+      fileId: workspace.files[1].id,
+      line: 1,
+    });
+    const next = updateSources(workspace, "client", workspace.files[0].before, "changed();\n");
+    expect(next.checks.map((check) => check.before)).toEqual(
+      workspace.checks.map((check) => check.before),
+    );
+    expect(next.findings.map((finding) => finding.outdated)).toEqual([true, false, false]);
+  });
   it("allows approval when checks pass and blocking findings are resolved", () => {
     const workspace = sampleWorkspace();
     workspace.checks.forEach((check) => {

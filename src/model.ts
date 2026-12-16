@@ -147,17 +147,17 @@ export function updateSources(
   const file = workspace.files.find((item) => item.id === id);
   if (!file) throw new Error("Unknown file.");
   if (file.before === before && file.after === after) return workspace;
+  const changed = { before: file.before !== before, after: file.after !== after };
   return {
     ...workspace,
     files: workspace.files.map((item) => (item.id === id ? { ...item, before, after } : item)),
     checks: workspace.checks.map((check) => ({
       ...check,
-      before: file.before === before ? check.before : "missing",
-      after: "missing",
-      detail: "Source changed. Import fresh check results before approving.",
+      before: changed.before ? "missing" : check.before,
+      after: changed.after ? "missing" : check.after,
     })),
     findings: workspace.findings.map((finding) =>
-      finding.fileId === id ? { ...finding, outdated: true } : finding,
+      finding.fileId === id && changed[finding.side] ? { ...finding, outdated: true } : finding,
     ),
     decision: "pending",
     updatedAt: new Date().toISOString(),
