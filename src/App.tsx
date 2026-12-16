@@ -527,6 +527,7 @@ export default function App() {
                     <label>
                       Finding scope
                       <select
+                        aria-label="Finding scope"
                         value={findingFilters.scope}
                         onChange={(event) =>
                           setFindingFilters({
@@ -542,6 +543,7 @@ export default function App() {
                     <label>
                       Finding status
                       <select
+                        aria-label="Finding status"
                         value={findingFilters.status}
                         onChange={(event) =>
                           setFindingFilters({
