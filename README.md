@@ -20,7 +20,7 @@ captured by the browser tests using the bundled example review.
 - Findings tied to a file, side, and line, with severity and resolution state.
 - Approval guards for failing or unverified checks and unresolved blocking findings.
 - Source editing that invalidates previous decisions and marks old evidence stale.
-- Validated JSON import, local persistence, and JSON or Markdown export.
+- Validated JSON import, local persistence, and JSON or Markdown export, including check diagnostics.
 - Keyboard-operated tabs and native dialogs, responsive layout, and self-hosted fonts.
 
 The bundled review uses example check results. This application does not execute

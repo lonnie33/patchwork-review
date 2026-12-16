@@ -186,9 +186,15 @@ export function exportMarkdown(workspace: Workspace): string {
         `| ${markdown(check.name)} | ${check.before} | ${check.after} | ${classifyCheck(check)} |`,
     ),
     "",
-    "## Findings",
-    "",
   ];
+  const diagnostics = workspace.checks.filter((check) => check.detail.trim());
+  if (diagnostics.length) {
+    lines.push("## Check details", "");
+    for (const check of diagnostics) {
+      lines.push(`### ${markdown(check.name)}`, "", `> ${markdown(check.detail.trim())}`, "");
+    }
+  }
+  lines.push("## Findings", "");
   for (const finding of workspace.findings) {
     const file = workspace.files.find((item) => item.id === finding.fileId)!;
     lines.push(
