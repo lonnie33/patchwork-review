@@ -104,4 +104,30 @@ describe("review decisions and source changes", () => {
     expect(report).toContain("regression");
     expect(report).toContain("does not execute code or verify CI provenance");
   });
+  it("exports check diagnostics as escaped text associated with their check", () => {
+    const workspace = sampleWorkspace();
+    workspace.checks = [
+      {
+        name: "HTTP [response]",
+        before: "pass",
+        after: "fail",
+        detail: "Expected 503 rejection.\r\n<script>unexpected success</script> | retry",
+      },
+      { name: "No diagnostics", before: "pass", after: "pass", detail: " \n " },
+    ];
+    const report = exportMarkdown(workspace);
+    expect(report).toContain("## Check details");
+    expect(report).toContain("### HTTP \\[response\\]");
+    expect(report).toContain(
+      "Expected 503 rejection. \\<script\\>unexpected success\\</script\\> \\| retry",
+    );
+    expect(report).not.toContain("### No diagnostics");
+  });
+  it("omits an empty diagnostic section", () => {
+    const workspace = sampleWorkspace();
+    workspace.checks.forEach((check) => {
+      check.detail = "";
+    });
+    expect(exportMarkdown(workspace)).not.toContain("## Check details");
+  });
 });

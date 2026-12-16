@@ -93,6 +93,19 @@ test("imports valid evidence, allows approval, and exports the decision", async 
   expect(exported.title).toBe("Imported review");
 });
 
+test("downloads the check diagnostics with the Markdown report", async ({ page }) => {
+  await page.getByRole("tab", { name: "Report", exact: true }).click();
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download Markdown", exact: true }).click();
+  const file = await download;
+  const report = await readFile((await file.path())!, "utf8");
+  expect(report).toContain("## Check details");
+  for (const check of sampleWorkspace().checks.filter((check) => check.detail.trim())) {
+    expect(report).toContain(`### ${check.name}`);
+    expect(report).toContain(check.detail);
+  }
+});
+
 test("supports keyboard tabs and closing dialogs with Escape", async ({ page }) => {
   await page.getByRole("tab", { name: "Changes" }).focus();
   await page.keyboard.press("ArrowRight");
